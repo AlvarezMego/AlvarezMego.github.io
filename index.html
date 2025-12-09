@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>collar mascota</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.8.0/dist/leaflet.css" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet-routing-machine@latest/dist/leaflet-routing-machine.css" />
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            text-align: center;
+        }
+
+        /* Contenedor del mapa ANCHO COMPLETO */
+        #map-container {
+            width: 100%;
+            height: 70vh; /* Mitad de la pantalla */
+        }
+
+        /* Mapa */
+        #map {
+            width: 100%;
+            height: 100%;
+        }
+
+        #pet-img {
+            margin-top: 20px;
+            width: 200px;
+        }
+
+        #pet-name {
+            font-size: 24px;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <!-- Mapa ancho completo -->
+    <div id="map-container">
+        <div id="map"></div>
+    </div>
+
+    <!-- Imagen de mascota -->
+    <img id="pet-img" src="mascota perfil.jpg" alt="Mascota">
+
+    <!-- Nombre de mascota -->
+    <div id="pet-name">FIRULAIS</div>
+
+    <script src="https://unpkg.com/leaflet@1.8.0/dist/leaflet.js"></script>
+    <script src="https://unpkg.com/leaflet-routing-machine@latest/dist/leaflet-routing-machine.js"></script>
+
+    <script>
+        var inicioLat = -12.195283;
+        var inicioLng = -76.984263;
+
+        var finalLat = -12.191304;
+        var finalLng = -76.981088;
+
+        var map = L.map('map').setView([inicioLat, inicioLng], 15);
+
+        mapLink = "<a href='http://openstreetmap.org'>OpenStreetMap</a>";
+        L.tileLayer('http://{s}.tile.osm.org/{z}/{x}/{y}.png', {
+            attribution: 'Leaflet &copy; ' + mapLink + ', contribution',
+            maxZoom: 18
+        }).addTo(map);
+
+        var taxiIcon = L.icon({
+            iconUrl: 'huella.jpg',//IMAGNE MASCOTA
+            iconSize: [20, 20]
+        });
+
+        var marker = L.marker([inicioLat, inicioLng], { icon: taxiIcon }).addTo(map);
+
+        L.Routing.control({
+            waypoints: [
+                L.latLng(inicioLat, inicioLng),
+                L.latLng(finalLat, finalLng)
+            ]
+        }).on('routesfound', function (e) {
+            var routes = e.routes;
+
+            e.routes[0].coordinates.forEach(function (coord, index) {
+                setTimeout(function () {
+                    marker.setLatLng([coord.lat, coord.lng]);
+                }, 100 * index)
+            });
+
+        }).addTo(map);
+    </script>
+
+</body>
+
+</html>
